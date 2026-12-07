@@ -9,17 +9,23 @@
 - 🎬 Outputs high-quality MP4 video with audio sync
 - ⚙️ Fully compatible with most video players (uses `libx264` and `yuv420p`)
 
-## 📦 Requirements
+## 📦 Installation
 
 - Python 3.7+
 - `moviepy`
 - `Pillow`
 - `numpy`
 
-Install them with:
+Install the package in an isolated environment with:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install .
+```
+
+For development, install it in editable mode:
+
+```bash
+python -m pip install -e .
 ```
 
 ## ▶️ Usage
@@ -27,6 +33,16 @@ pip install -r requirements.txt
 ```bash
 python image_to_video.py
 ```
+
+The package and its command-line entry point use the same defaults:
+
+```bash
+image-to-video-fx
+```
+
+Both commands read `assets/input.jpg`, use `assets/audio.mp3` when it exists,
+and write `output/result.mp4`. The Python API is available as
+`image_to_video_fx.render(RenderConfig(...))`.
 
 ## 📄 License
 
@@ -37,3 +53,4 @@ You may use, study, modify and redistribute the software for **noncommercial pur
 Commercial use requires separate permission from the copyright holder.
 
 See [`LICENSE`](LICENSE) for the full terms.
+
