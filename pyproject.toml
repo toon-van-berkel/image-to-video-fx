@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-to-video-fx"
+version = "0.1.0"
+description = "Create a zooming MP4 video from a still image"
+readme = "README.md"
+requires-python = ">=3.7"
+license = {file = "LICENSE"}
+dependencies = [
+    "moviepy==1.0.3",
+    "Pillow==10.3.0",
+    "numpy>=1.20.0",
+]
+
+[project.scripts]
+image-to-video-fx = "image_to_video_fx.render:render"
+
+[tool.setuptools.packages.find]
+where = ["src"]
